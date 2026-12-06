@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice Lab</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 8px 14px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .product-card, .note-card {
+            border: 1px solid #ccc;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .highlight {
+            background-color: yellow;
+        }
+
+        .active {
+            color: green;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="mainTitle">DOM Practice Lab</h1>
+    <p id="introText">
+        Learn JavaScript by manipulating HTML elements.
+    </p>
+
+    <!-- SECTION 1: BASIC ELEMENT SELECTION -->
+
+    <section id="section1">
+        <h2>1. Basic Elements</h2>
+
+        <p class="description">First description paragraph.</p>
+        <p class="description">Second description paragraph.</p>
+
+        <h3 id="subHeading">Original Subheading</h3>
+
+        <button id="changeHeadingBtn">Change Heading</button>
+        <button id="changeParagraphBtn">Change Paragraph</button>
+    </section>
+
+
+    <!-- SECTION 2: TEXT AND HTML MANIPULATION -->
+
+    <section id="section2">
+        <h2>2. Content Manipulation</h2>
+
+        <div id="contentBox">
+            <p>This is the original content.</p>
+        </div>
+
+        <button id="changeTextBtn">Change Text</button>
+        <button id="changeHTMLBtn">Change HTML</button>
+        <button id="resetContentBtn">Reset Content</button>
+    </section>
+
+
+    <!-- SECTION 3: INPUT FIELDS -->
+
+    <section id="section3">
+        <h2>3. Input Fields</h2>
+
+        <label for="username">Enter your name:</label>
+        <input type="text" id="username" placeholder="Your name">
+
+        <button id="greetBtn">Greet Me</button>
+
+        <h3 id="greeting">Your greeting will appear here.</h3>
+
+        <br>
+
+        <label for="age">Enter your age:</label>
+        <input type="number" id="age" placeholder="Your age">
+
+        <button id="checkAgeBtn">Check Age</button>
+
+        <p id="ageResult"></p>
+    </section>
+
+
+    <!-- SECTION 4: CSS AND CLASS MANIPULATION -->
+
+    <section id="section4">
+        <h2>4. Styling Elements</h2>
+
+        <p id="styleText">Change my appearance using JavaScript!</p>
+
+        <button id="changeColorBtn">Change Color</button>
+        <button id="highlightBtn">Highlight Text</button>
+        <button id="toggleClassBtn">Toggle Active Class</button>
+        <button id="hideBtn">Hide Text</button>
+        <button id="showBtn">Show Text</button>
+    </section>
+
+
+    <!-- SECTION 5: LIST MANIPULATION -->
+
+    <section id="section5">
+        <h2>5. Dynamic Lists</h2>
+
+        <input type="text" id="itemInput" placeholder="Enter an item">
+
+        <button id="addItemBtn">Add Item</button>
+        <button id="removeLastBtn">Remove Last Item</button>
+        <button id="clearListBtn">Clear List</button>
+
+        <h3>Shopping List</h3>
+
+        <ul id="shoppingList">
+            <li>Milk</li>
+            <li>Bread</li>
+            <li>Apples</li>
+        </ul>
+
+        <p>Total Items: <span id="itemCount">3</span></p>
+    </section>
+
+
+    <!-- SECTION 6: NOTES BOARD -->
+
+    <section id="section6">
+        <h2>6. Notes Board</h2>
+
+        <input type="text" id="noteInput" placeholder="Write your note">
+
+        <button id="addNoteBtn">Add Note</button>
+        <button id="clearNotesBtn">Clear All Notes</button>
+
+        <div id="notesContainer">
+
+            <div class="note-card">
+                <p>Complete JavaScript practice.</p>
+                <button class="deleteNoteBtn">Delete</button>
+            </div>
+
+            <div class="note-card">
+                <p>Prepare for frontend practical.</p>
+                <button class="deleteNoteBtn">Delete</button>
+            </div>
+
+        </div>
+
+        <p>Notes: <span id="notesCount">2</span></p>
+    </section>
+
+
+    <!-- SECTION 7: FORMS AND EVENTS -->
+
+    <section id="section7">
+        <h2>7. Registration Form</h2>
+
+        <form id="registrationForm">
+
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" placeholder="Enter name">
+
+            <br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter email">
+
+            <br>
+
+            <label for="course">Choose Course:</label>
+
+            <select id="course">
+                <option value="">Select a course</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Python">Python</option>
+                <option value="C++">C++</option>
+            </select>
+
+            <br>
+
+            <label>
+                <input type="checkbox" id="terms">
+                I accept the terms and conditions.
+            </label>
+
+            <br>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p id="formResult"></p>
+    </section>
+
+
+    <!-- SECTION 8: CHECKBOXES AND RADIO BUTTONS -->
+
+    <section id="section8">
+        <h2>8. Selection Controls</h2>
+
+        <h3>Select Your Skills</h3>
+
+        <label>
+            <input type="checkbox" class="skill" value="HTML">
+            HTML
+        </label>
+
+        <label>
+            <input type="checkbox" class="skill" value="CSS">
+            CSS
+        </label>
+
+        <label>
+            <input type="checkbox" class="skill" value="JavaScript">
+            JavaScript
+        </label>
+
+        <br>
+
+        <button id="showSkillsBtn">Show Selected Skills</button>
+
+        <p id="skillsResult"></p>
+
+        <h3>Select Your Gender</h3>
+
+        <label>
+            <input type="radio" name="gender" value="Male">
+            Male
+        </label>
+
+        <label>
+            <input type="radio" name="gender" value="Female">
+            Female
+        </label>
+
+        <button id="showGenderBtn">Show Selection</button>
+
+        <p id="genderResult"></p>
+    </section>
+
+
+    <!-- SECTION 9: PRODUCT CARDS -->
+
+    <section id="section9">
+        <h2>9. Product Cards</h2>
+
+        <div id="productsContainer">
+
+            <div class="product-card" data-price="500">
+                <h3 class="product-name">Keyboard</h3>
+                <p>Price: ₹500</p>
+                <button class="buyBtn">Buy</button>
+            </div>
+
+            <div class="product-card" data-price="1000">
+                <h3 class="product-name">Mouse</h3>
+                <p>Price: ₹1000</p>
+                <button class="buyBtn">Buy</button>
+            </div>
+
+            <div class="product-card" data-price="1500">
+                <h3 class="product-name">Headphones</h3>
+                <p>Price: ₹1500</p>
+                <button class="buyBtn">Buy</button>
+            </div>
+
+        </div>
+
+        <p id="productResult"></p>
+    </section>
+
+
+    <!-- SECTION 10: EVENT PRACTICE -->
+
+    <section id="section10">
+        <h2>10. Event Practice</h2>
+
+        <button id="clickCounterBtn">Click Me</button>
+
+        <p>Button clicked: <span id="clickCount">0</span> times</p>
+
+        <input type="text" id="liveInput" placeholder="Type something">
+
+        <p>You typed: <span id="liveOutput"></span></p>
+
+        <button id="eventTargetBtn">Event Target Test</button>
+
+        <div id="eventResult"></div>
+    </section>
+
+
+    <!-- SECTION 11: DOM TRAVERSAL -->
+
+    <section id="section11">
+        <h2>11. DOM Traversal</h2>
+
+        <div id="parentBox">
+
+            <h3 id="parentHeading">Parent Element</h3>
+
+            <div class="child">
+                <p>First Child</p>
+            </div>
+
+            <div class="child">
+                <p>Second Child</p>
+            </div>
+
+            <div class="child">
+                <p>Third Child</p>
+            </div>
+
+        </div>
+
+        <button id="showParentBtn">Find Parent</button>
+        <button id="showChildrenBtn">Count Children</button>
+
+        <p id="traversalResult"></p>
+    </section>
+
+
+    <!-- SECTION 12: EMPTY CONTAINER FOR DYNAMIC ELEMENTS -->
+
+    <section id="section12">
+        <h2>12. Dynamic Element Creation</h2>
+
+        <div id="dynamicContainer">
+            <!-- Create elements here using JavaScript -->
+        </div>
+
+        <button id="createElementBtn">Create New Element</button>
+        <button id="removeElementBtn">Remove Last Element</button>
+    </section>
+
+
+    <!-- JAVASCRIPT FILE -->
+
+    <script src="help.js"></script>
+
+</body>
+</html>
